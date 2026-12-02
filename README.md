@@ -26,6 +26,8 @@ Abre <http://localhost:8785> y pulsa **Escanear**. La primera vez lee todas las 
 
 **Actualización automática:** el compose trae su propia [Ofelia](https://github.com/mcuadros/ofelia), que vuelve a escanear cada noche a la 01:20 (trabajo `generos-scan`, el mismo horario que en REPEAT-ONE). Para cambiar la hora, edita la etiqueta `ofelia.job-exec.generos-scan.schedule` (`seg min hora día mes día-semana`); para desactivarla, `docker compose stop ofelia`. Esta Ofelia solo ve los contenedores de este repo y necesita el socket de Docker en solo lectura.
 
+Para lanzarlo desde un cron propio y enterarte si falla: `tools/escanear.py [http://host:8785]` espera a que acabe y sale con código distinto de 0 si hay error.
+
 La web no tiene contraseña y puede escribir en tu música: no la abras a internet.
 
 ## Varias bibliotecas
