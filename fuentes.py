@@ -93,7 +93,7 @@ def from_lastfm(con, item):
         return []
 
     def call(method, **kw):
-        r = requests.get("https://ws.audioscrobbler.com/2.0/", params=dict(method=method, api_key=key,
+        r = requests.get(os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/"), params=dict(method=method, api_key=key,
                          format="json", autocorrect=1, **kw), headers=UA, timeout=10)
         return r.json().get("toptags", {}).get("tag", [])
 
