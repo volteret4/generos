@@ -24,7 +24,7 @@ docker compose up -d --build
 
 Abre <http://localhost:8785> y pulsa **Escanear**. La primera vez lee todas las etiquetas; después solo lo que haya cambiado.
 
-**Actualización automática:** el compose trae su propia [Ofelia](https://github.com/mcuadros/ofelia), que vuelve a escanear cada noche a la 01:20 (trabajo `generos-scan`, el mismo horario que en REPEAT-ONE). Para cambiar la hora, edita la etiqueta `ofelia.job-exec.generos-scan.schedule` (`seg min hora día mes día-semana`); para desactivarla, `docker compose stop ofelia`. Esta Ofelia solo ve los contenedores de este repo y necesita el socket de Docker en solo lectura.
+**Actualización automática:** el compose trae su propia [Ofelia](https://github.com/mcuadros/ofelia), que vuelve a escanear cada noche a la 01:20 (trabajo `generos-scan`, el mismo horario que en tumtumpa). Para cambiar la hora, edita la etiqueta `ofelia.job-exec.generos-scan.schedule` (`seg min hora día mes día-semana`); para desactivarla, `docker compose stop ofelia`. Esta Ofelia solo ve los contenedores de este repo y necesita el socket de Docker en solo lectura.
 
 Para lanzarlo desde un cron propio y enterarte si falla: `tools/escanear.py [http://host:8785]` espera a que acabe y sale con código distinto de 0 si hay error.
 
@@ -62,4 +62,4 @@ GENEROS_DIFERIDAS=dj
 
 Las respuestas de Last.fm, Discogs y MusicBrainz se guardan 30 días.
 
-Es un módulo de [REPEAT-ONE](https://volteret4.github.io/repeat-one-web/), y funciona igual por separado.
+Es un módulo de [tumtumpa](https://volteret4.github.io/tumtumpa-web/), y funciona igual por separado.
