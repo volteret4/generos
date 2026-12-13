@@ -18,6 +18,7 @@ import requests
 
 import biblioteca as B
 import db as D
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 UA = {"User-Agent": "generos/1.0 (+https://github.com/volteret4/generos)"}
 TTL = 30 * 86400
@@ -148,11 +149,11 @@ def from_musicbrainz(con, item):
         rg = item["mb_rgroup"]
         if not rg and item["kind"] == "album" and item["artist"] and item["album"]:
             q = f'releasegroup:"{item["album"]}" AND artist:"{item["artist"]}"'
-            res = get("https://musicbrainz.org/ws/2/release-group", query=q, limit=1).get("release-groups", [])
+            res = get(MB_WS + "/release-group", query=q, limit=1).get("release-groups", [])
             rg = res[0]["id"] if res and res[0].get("score", 0) >= 90 else None
         if not rg:
             return []
-        d = get(f"https://musicbrainz.org/ws/2/release-group/{rg}", inc="genres")
+        d = get(f"{MB_WS}/release-group/{rg}", inc="genres")
         return [(g["name"], g.get("count", 1)) for g in d.get("genres", [])]
 
     if item["kind"] != "album":
