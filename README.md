@@ -2,6 +2,8 @@
 
 Una web para poner orden en la etiqueta **GENRE** de tu música: decides una sola taxonomía (supergénero → subgénero), la web te propone géneros para cada disco y, cuando das el visto bueno, los escribe en los ficheros con un formato único (`Rock / Post-Rock`).
 
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/generos/)
+
 - **Discos:** la lista de tu biblioteca, con filtros por estado (pendiente, guardado, escrito). Para cada disco muestra lo que dice el fichero y las propuestas de Last.fm, Discogs y MusicBrainz (y de escuchowsky, si lo tienes). Puedes elegir para un disco o para un lote.
 - **Taxonomía:** crea supergéneros y subgéneros, y alias para que «synth-pop», «synth pop» y «Synthpop» sean lo mismo.
 - **Jugar:** lotes de discos pendientes parecidos a un género o a un artista para etiquetarlos de golpe, con puntos, nivel y rachas. Con [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI) los lotes salen por parecido de sonido.
@@ -29,6 +31,15 @@ Abre <http://localhost:8785> y pulsa **Escanear**. La primera vez lee todas las 
 Para lanzarlo desde un cron propio y enterarte si falla: `tools/escanear.py [http://host:8785]` espera a que acabe y sale con código distinto de 0 si hay error.
 
 La web no tiene contraseña y puede escribir en tu música: no la abras a internet.
+
+## Uso
+
+1. Pulsa **Escanear**.
+2. En **Taxonomía**, crea tus supergéneros y subgéneros.
+3. En **Discos**, filtra los pendientes y elige género para uno o para varios a la vez.
+4. **Guardar** solo lo apunta; **Escribir marcados** lo pone en los ficheros.
+
+**Jugar** propone lotes parecidos para ir más rápido.
 
 ## Varias bibliotecas
 
